@@ -6,7 +6,7 @@ import { TodoFilter, type FilterType } from './components/TodoFilter';
 import './App.css';
 
 export default function App() {
-  const { todos, loading, error, addTodo, toggleTodo, updateTodo, deleteTodo } = useTodos();
+  const { todos, loading, error, addTodo, addTodos, toggleTodo, updateTodo, deleteTodo } = useTodos();
   const [filter, setFilter] = useState<FilterType>('all');
 
   const filtered = useMemo(() => {
@@ -29,7 +29,7 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        <TodoForm onAdd={addTodo} />
+        <TodoForm onAdd={addTodo} onAddMany={addTodos} />
 
         <TodoFilter
           current={filter}

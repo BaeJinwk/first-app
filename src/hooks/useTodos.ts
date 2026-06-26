@@ -28,6 +28,11 @@ export function useTodos() {
     setTodos((prev) => [...prev, newTodo]);
   }, []);
 
+  const addTodos = useCallback(async (inputs: CreateTodoInput[]) => {
+    const created = await Promise.all(inputs.map((input) => todoService.create(input)));
+    setTodos((prev) => [...prev, ...created]);
+  }, []);
+
   const toggleTodo = useCallback(async (id: string, completed: boolean) => {
     const updated = await todoService.update(id, { completed });
     setTodos((prev) => prev.map((t) => (t.id === id ? updated : t)));
@@ -43,5 +48,5 @@ export function useTodos() {
     setTodos((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  return { todos, loading, error, addTodo, toggleTodo, updateTodo, deleteTodo };
+  return { todos, loading, error, addTodo, addTodos, toggleTodo, updateTodo, deleteTodo };
 }

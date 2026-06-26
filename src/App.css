@@ -95,6 +95,64 @@ body {
   cursor: not-allowed;
 }
 
+/* AI Splitter */
+.form-section {
+  margin-bottom: 20px;
+}
+
+.form-section .todo-form {
+  margin-bottom: 12px;
+}
+
+.ai-splitter {
+  background: linear-gradient(135deg, #f0f0ff 0%, #fdf4ff 100%);
+  border: 2px dashed #a5b4fc;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.ai-splitter-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6366f1;
+  margin-bottom: 8px;
+  letter-spacing: 0.03em;
+}
+
+.ai-splitter-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ai-btn {
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  min-width: 130px;
+}
+
+.ai-btn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.ai-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ai-error {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #ef4444;
+}
+
 /* Filter */
 .todo-filter {
   display: flex;
